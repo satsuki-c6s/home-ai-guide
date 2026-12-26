@@ -5,6 +5,7 @@ YouTube チャンネル「さつきのOSS研究室」で測った結果を、ペ
 | ページ | 分かる事 | 測った日 | 動画 |
 |---|---|---|---|
 | [うちの PC で動く AI の早見表](https://satsuki-c6s.github.io/home-ai-guide/gemma4-8pcs/) | 自分の PC の種類を選ぶと、Gemma 4 の 5 つの大きさのうち、どれが、どのくらいの速さで動いたかが出ます | 2026-12-26 | https://youtu.be/KJZmnUxfgCQ |
+| [自分の PC に合う PyTorch と CUDA の早見表](https://satsuki-c6s.github.io/home-ai-guide/pytorch-cuda/) | グラボを選ぶと、どの CUDA の PyTorch を入れればよいかと、入れる命令が出ます | 2026-12-26 | https://youtu.be/N4AOWxoWmUU |
 
 - 数は、私の家の PC で測った物です。同じ種類の PC でも、設定や、開いているほかのアプリで変わります。
 - ページは、外のサイトに何も送りません。

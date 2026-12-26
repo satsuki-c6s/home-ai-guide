@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="家の PC 9 台で、動画を作る AI 2 つが 1 本を何分で作ったかを、PC を選んで見られる早見表です。">
+<title>うちの PC で動く AI の早見表 (動画を作る AI)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--dim:#525e70;--line:#d5dbe4;--key:#1f4e9e;--key-bg:#e9f0fb;--a:#0b5d3b;--a-bg:#dcf3e7;--b:#1c4f8f;--b-bg:#e0ebfa;--c:#7a4a00;--c-bg:#fcecc9;--x:#8f1f1f;--x-bg:#fae0de;--n:#525e70;--n-bg:#e9ecf1}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#e8ecf2;--dim:#a9b4c4;--line:#343d4b;--key:#9cc0ff;--key-bg:#1f2f4a;--a:#8fe3b9;--a-bg:#12382a;--b:#a9cbff;--b-bg:#1b3152;--c:#f6cf83;--c-bg:#41300e;--x:#ffb3ad;--x-bg:#4a1d1b;--n:#a9b4c4;--n-bg:#29313d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;overflow-wrap:anywhere}
+main{max-inline-size:60rem;margin-inline:auto;padding:2rem 1rem 4rem}
+h1,h2,h3{line-height:1.4;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.5rem,1.1rem + 2vw,2.1rem)}
+h2{font-size:1.3rem}
+h3{font-size:1.15rem}
+p{margin:0}
+.lead{margin-block:.75rem 2rem;color:var(--dim);max-inline-size:42rem}
+fieldset{border:0;margin:0;padding:0;min-inline-size:0}
+legend{font-size:1.15rem;font-weight:700;padding:0;margin-block-end:.5rem}
+.gt{font-size:.9rem;color:var(--dim);margin-block:1rem .4rem}
+.opts{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.pc{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;min-block-size:3.5rem;padding:.6rem .9rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem;cursor:pointer;line-height:1.5}
+.pc input{grid-row:span 2;inline-size:1.15rem;block-size:1.15rem;margin:0;accent-color:var(--key)}
+.pc .nm{font-weight:700}
+.pc .ds{font-size:.85rem;color:var(--dim)}
+.pc:hover{border-color:var(--key)}
+.pc:has(:checked){border-color:var(--key);background:var(--key-bg);box-shadow:inset 0 0 0 1px var(--key)}
+.pc:has(:focus-visible),.wrap:focus-visible,summary:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.pc input:focus-visible{outline:none}
+.panel{margin-block-start:2rem;padding:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem}
+.panel h2 small{display:block;font-size:.9rem;font-weight:400;color:var(--dim)}
+.pn{margin-block-start:.6rem;font-size:.95rem}
+.ais{list-style:none;margin:.75rem 0 0;padding:0}
+.ais li{padding-block:1rem;border-block-start:1px solid var(--line);display:grid;gap:.25rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.hd,.nt{grid-column:1/-1}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .9rem}
+.st{margin:.6rem 0 0;font-size:1.05rem}.st strong{font-size:1.35rem;margin-inline-start:.4rem}
+.gb{font-size:.85rem;color:var(--dim);flex:1}
+.num b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.sub{display:block;font-size:.85rem;color:var(--dim);line-height:1.5}
+.nt{font-size:.9rem;color:var(--dim)}
+.mk{display:inline-block;padding:.1rem .6rem;border-radius:.3rem;font-size:.9rem;font-weight:700;white-space:nowrap}
+.a{color:var(--a);background:var(--a-bg)}.b{color:var(--b);background:var(--b-bg)}.c{color:var(--c);background:var(--c-bg)}.x{color:var(--x);background:var(--x-bg)}.n{color:var(--n);background:var(--n-bg)}
+/* 選んだ PC だけを出す。:has が使えない古いブラウザでは、全部の PC を並べて出す */
+.hint{margin-block-start:2rem;color:var(--dim)}
+@supports selector(body:has(:checked)){.panel,body:has(.pc :checked) .hint{display:none}body:has(#pc-rtx5090:checked) #p-rtx5090,body:has(#pc-rtx5080:checked) #p-rtx5080,body:has(#pc-rtx5070ti:checked) #p-rtx5070ti,body:has(#pc-rtx5060ti:checked) #p-rtx5060ti,body:has(#pc-rtx3060:checked) #p-rtx3060,body:has(#pc-mac-m1pro-32gb:checked) #p-mac-m1pro-32gb,body:has(#pc-mac-m2-8gb:checked) #p-mac-m2-8gb,body:has(#pc-laptop-ultra7-vulkan:checked) #p-laptop-ultra7-vulkan,body:has(#pc-cpu12400:checked) #p-cpu12400{display:block}}
+.block{margin-block-start:3rem}
+.block>h2{margin-block-end:.75rem}
+.wrap{overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--line);border-radius:.5rem;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;inline-size:100%;line-height:1.5}
+caption{text-align:start;padding:.75rem;font-size:.9rem;color:var(--dim)}
+th,td{padding:.6rem .75rem;border-block-start:1px solid var(--line);text-align:start;vertical-align:middle}
+thead th{font-size:.95rem;background:var(--card)}
+tbody th{position:sticky;inset-inline-start:0;background:var(--card);min-inline-size:11rem}
+tbody th small{display:block;font-size:.8rem;font-weight:400;color:var(--dim)}
+.tv{display:block;font-variant-numeric:tabular-nums;font-size:.95rem;margin-block-start:.15rem}
+@container (width < 44rem){
+table,caption,tbody,tr,th,td{display:block}
+thead{display:none}
+tbody th{position:static;background:var(--key-bg);min-inline-size:0}
+td{display:grid;grid-template-columns:7rem auto 1fr;gap:.75rem;align-items:center;padding-block:.45rem}
+td::before{font-weight:700}
+td:nth-of-type(1)::before{content:"FastWan2.2"}td:nth-of-type(2)::before{content:"Wan2.1"}
+.tv{margin:0;text-align:end}
+}
+dl{margin:0;display:grid;gap:.6rem}
+dl div{display:grid;grid-template-columns:6.5rem 1fr;gap:.75rem;align-items:baseline}
+dd{margin:0}
+.block ul{margin:0;padding-inline-start:1.3rem;display:grid;gap:.4rem}
+details{margin-block-start:1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);padding:.75rem 1rem}
+summary{cursor:pointer;font-weight:700}
+details ul{margin-block-start:.75rem}
+footer{margin-block-start:3rem;font-size:.9rem;color:var(--dim)}
+a{color:var(--key);text-underline-offset:.2em}
+.lic td,.lic tbody th{vertical-align:top}
+.lic td{font-size:.95rem;line-height:1.7}
+.nb,.gb{white-space:nowrap}
+@media (width < 34rem){
+.hd{flex-wrap:wrap}
+.hd .gb{order:3;flex-basis:100%}
+}
+.wrap + p{margin-block-start:.9rem}
+.lic ul{margin:0;padding-inline-start:1.1rem;display:grid;gap:.2rem}
+@container (width < 44rem){
+.lic td{display:block}
+.lic td:nth-of-type(n)::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--dim)}
+}
+.pics{display:grid;gap:1.25rem;margin-block-start:.75rem}
+.pics figure{margin:0}
+.pics figcaption{font-weight:700;margin-block-end:.4rem}
+.four{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(46%,12rem),1fr))}
+.four div{font-size:.85rem;color:var(--dim)}
+.four img{display:block;inline-size:100%;block-size:auto;aspect-ratio:1;border-radius:.35rem}
+.ln{margin:.5rem 0;padding:.8rem 1rem;background:var(--n-bg);border:1px solid var(--line);border-radius:.4rem;font:.9rem/1.7 Consolas,"BIZ UDGothic",monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.ln:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+ol{margin:.5rem 0;padding-inline-start:1.5rem;display:grid;gap:.8rem}
+.block h3{margin-block:1.5rem .4rem}
+small{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>うちの PC で動く AI の早見表<br>動画を作る AI</h1>
+<p class="lead">文を書くと短い動画を作る AI を 2 つ、家の PC 9 台で試しました。PC の中だけで動かした時に、動画 1 本 (1〜2 秒・音なし) を何分待つかの表です。あなたの PC に近い物を選んでください。</p>
+<form>
+<fieldset>
+<legend>PC を選ぶ</legend>
+<div class="grp" role="group" aria-labelledby="g-gpu"><p class="gt" id="g-gpu">グラフィックボードのある PC (Windows)</p><div class="opts"><label class="pc"><input type="radio" name="pc" value="rtx5090" id="pc-rtx5090"><span class="nm">RTX 5090</span><span class="ds">グラボのメモリ 32GB</span></label><label class="pc"><input type="radio" name="pc" value="rtx5080" id="pc-rtx5080"><span class="nm">RTX 5080</span><span class="ds">グラボのメモリ 16GB</span></label><label class="pc"><input type="radio" name="pc" value="rtx5070ti" id="pc-rtx5070ti"><span class="nm">RTX 5070 Ti</span><span class="ds">グラボのメモリ 16GB</span></label><label class="pc"><input type="radio" name="pc" value="rtx5060ti" id="pc-rtx5060ti"><span class="nm">RTX 5060 Ti</span><span class="ds">グラボのメモリ 16GB・電力を 150W に下げて測った</span></label><label class="pc"><input type="radio" name="pc" value="rtx3060" id="pc-rtx3060"><span class="nm">RTX 3060</span><span class="ds">グラボのメモリ 12GB</span></label></div></div><div class="grp" role="group" aria-labelledby="g-mac"><p class="gt" id="g-mac">Mac</p><div class="opts"><label class="pc"><input type="radio" name="pc" value="mac-m1pro-32gb" id="pc-mac-m1pro-32gb"><span class="nm">M1 Pro の Mac</span><span class="ds">メモリ 32GB</span></label><label class="pc"><input type="radio" name="pc" value="mac-m2-8gb" id="pc-mac-m2-8gb"><span class="nm">M2 の Mac mini</span><span class="ds">メモリ 8GB</span></label></div></div><div class="grp" role="group" aria-labelledby="g-none"><p class="gt" id="g-none">グラフィックボードの無い PC</p><div class="opts"><label class="pc"><input type="radio" name="pc" value="laptop-ultra7-vulkan" id="pc-laptop-ultra7-vulkan"><span class="nm">ノート (グラボなし)</span><span class="ds">Core Ultra 7 258V・メモリ 32GB・中のグラフィックを使う</span></label><label class="pc"><input type="radio" name="pc" value="cpu12400" id="pc-cpu12400"><span class="nm">デスクトップ (グラボなし)</span><span class="ds">Core i5-12400・Ubuntu・CPU だけ</span></label></div></div>
+</fieldset>
+</form>
+<p class="hint">PC を選ぶと、ここに 2 つの AI の結果が出ます。全部の表は、この下にあります。</p>
+<section class="panel" id="p-rtx5090" aria-labelledby="h-rtx5090"><h2 id="h-rtx5090">RTX 5090<small>グラボのメモリ 32GB</small></h2><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>10.6 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>58 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li></ul></section><section class="panel" id="p-rtx5080" aria-labelledby="h-rtx5080"><h2 id="h-rtx5080">RTX 5080<small>グラボのメモリ 16GB</small></h2><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>14.2 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>1 分 40 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li></ul></section><section class="panel" id="p-rtx5070ti" aria-labelledby="h-rtx5070ti"><h2 id="h-rtx5070ti">RTX 5070 Ti<small>グラボのメモリ 16GB</small></h2><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>20 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>1 分 59 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li></ul></section><section class="panel" id="p-rtx5060ti" aria-labelledby="h-rtx5060ti"><h2 id="h-rtx5060ti">RTX 5060 Ti<small>グラボのメモリ 16GB・電力を 150W に下げて測った</small></h2><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>28 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>3 分 47 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li></ul></section><section class="panel" id="p-rtx3060" aria-labelledby="h-rtx3060"><h2 id="h-rtx3060">RTX 3060<small>グラボのメモリ 12GB</small></h2><p class="pn">8 台を測った後に足した 1 台です。</p><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span></div><p class="num"><b>58 秒</b><span class="sub">動画 1 本を待つ時間 (3 回の真ん中)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk b"><span aria-hidden="true">○</span> 30 分以内</span></div><p class="num"><b>6 分 16 秒</b><span class="sub">動画 1 本を待つ時間 (1 回だけ測った数)</span></p></li></ul></section><section class="panel" id="p-mac-m1pro-32gb" aria-labelledby="h-mac-m1pro-32gb"><h2 id="h-mac-m1pro-32gb">M1 Pro の Mac<small>メモリ 32GB</small></h2><p class="pn">この道具の今のバージョンでの話です。Mac 向けのほかの道具では試していません。</p><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></div><p class="nt">計算 3 回は終わり、その後の「絵に直す所」の途中で 60 分になりました。</p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></div><p class="nt">計算 50 回は終わり、その後の「絵に直す所」の途中で 60 分になりました。</p></li></ul></section><section class="panel" id="p-mac-m2-8gb" aria-labelledby="h-mac-m2-8gb"><h2 id="h-mac-m2-8gb">M2 の Mac mini<small>メモリ 8GB</small></h2><p class="pn">この PC だけ、文を読む部品をもっと軽くした形 (Q4_K_M) にして、Wan2.1 の絵に直す所も小さく分けました。この道具の今のバージョンでの話です。Mac 向けのほかの道具では試していません。</p><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></div><p class="nt">計算 3 回は終わり、その後の「絵に直す所」の途中で 60 分になりました。</p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></div><p class="nt">計算 50 回のうち 47 回目までで 60 分になりました。</p></li></ul></section><section class="panel" id="p-laptop-ultra7-vulkan" aria-labelledby="h-laptop-ultra7-vulkan"><h2 id="h-laptop-ultra7-vulkan">ノート (グラボなし)<small>Core Ultra 7 258V・メモリ 32GB・中のグラフィックを使う</small></h2><p class="pn">画面を消して、ほかに何もしていない時の数です。Core Ultra 7 258V は中のグラフィックが速い機種なので、どのノートでもこうなるとは言えません。</p><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk b"><span aria-hidden="true">○</span> 30 分以内</span></div><p class="num"><b>5 分 57 秒</b><span class="sub">動画 1 本を待つ時間 (1 回だけ測った数)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></div><p class="nt">計算 50 回のうち 47 回目までで 60 分になりました。</p></li></ul></section><section class="panel" id="p-cpu12400" aria-labelledby="h-cpu12400"><h2 id="h-cpu12400">デスクトップ (グラボなし)<small>Core i5-12400・Ubuntu・CPU だけ</small></h2><p class="pn">中のグラフィックを使う形は試していません。</p><ul class="ais"><li><div class="hd"><h3>FastWan2.2</h3><span class="gb">約 1.4 秒の動画・計算 3 回</span><span class="mk c"><span aria-hidden="true">△</span> 60 分以内</span></div><p class="num"><b>43 分 39 秒</b><span class="sub">動画 1 本を待つ時間 (1 回だけ測った数)</span></p></li><li><div class="hd"><h3>Wan2.1</h3><span class="gb">約 2 秒の動画・計算 50 回</span><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></div><p class="nt">計算 50 回のうち 7 回目までで 60 分になりました。</p></li></ul></section>
+<section class="block" aria-labelledby="t-all">
+<h2 id="t-all">全部の表</h2>
+<div class="wrap" tabindex="0" role="region" aria-labelledby="cap">
+<table>
+<caption id="cap">命令を入れてから、動画のファイルができるまでの時間。文 2 つのうち、長い方の数。「1 回」と書いていない物は、3 回の真ん中。</caption>
+<thead><tr><th scope="col">PC</th><th scope="col">FastWan2.2<br><small>約 1.4 秒の動画・計算 3 回</small></th><th scope="col">Wan2.1<br><small>約 2 秒の動画・計算 50 回</small></th></tr></thead>
+<tbody><tr><th scope="row">RTX 5090<small>グラボのメモリ 32GB</small></th><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">10.6 秒</span></td><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">58 秒</span></td></tr><tr><th scope="row">RTX 5080<small>グラボのメモリ 16GB</small></th><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">14.2 秒</span></td><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">1 分 40 秒</span></td></tr><tr><th scope="row">RTX 5070 Ti<small>グラボのメモリ 16GB</small></th><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">20 秒</span></td><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">1 分 59 秒</span></td></tr><tr><th scope="row">RTX 5060 Ti<small>グラボのメモリ 16GB・電力を 150W に下げて測った</small></th><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">28 秒</span></td><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">3 分 47 秒</span></td></tr><tr><th scope="row">RTX 3060<small>グラボのメモリ 12GB</small></th><td><span class="mk a"><span aria-hidden="true">◎</span> 5 分以内</span><span class="tv">58 秒</span></td><td><span class="mk b"><span aria-hidden="true">○</span> 30 分以内</span><span class="tv">6 分 16 秒 (1 回)</span></td></tr><tr><th scope="row">M1 Pro の Mac<small>メモリ 32GB</small></th><td><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></td><td><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></td></tr><tr><th scope="row">M2 の Mac mini<small>メモリ 8GB</small></th><td><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></td><td><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></td></tr><tr><th scope="row">ノート (グラボなし)<small>Core Ultra 7 258V・メモリ 32GB・中のグラフィックを使う</small></th><td><span class="mk b"><span aria-hidden="true">○</span> 30 分以内</span><span class="tv">5 分 57 秒 (1 回)</span></td><td><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></td></tr><tr><th scope="row">デスクトップ (グラボなし)<small>Core i5-12400・Ubuntu・CPU だけ</small></th><td><span class="mk c"><span aria-hidden="true">△</span> 60 分以内</span><span class="tv">43 分 39 秒 (1 回)</span></td><td><span class="mk x"><span aria-hidden="true">止</span> 60 分で止めた</span></td></tr></tbody>
+</table>
+</div>
+</section>
+<section class="block" aria-labelledby="t-howto">
+<h2 id="t-howto">始め方 (Windows と NVIDIA のグラボ)</h2>
+<p>道具 (stable-diffusion.cpp) の入れ方は、<a href="https://youtu.be/RGbz6anMq74">2 本目の動画 (画像を作る AI)</a> と同じです。下の灰色の行は、1 回押すと全部選べます。Ctrl と C でコピーして、Windows PowerShell に貼り付けます。</p>
+<h3>Wan2.1</h3>
+<ol>
+<li>道具のフォルダの中の models に、部品を 3 つ置く (ページを下へ動かして、download を押す)<ul><li>動画を作る AI (約 2.8GB): <a href="https://huggingface.co/Comfy-Org/Wan-2.1/blob/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors">wan2.1_t2v_1.3B_fp16.safetensors</a><br>置く場所: models の中の <b>diffusion_models</b></li><li>文を読む部品 (約 6GB): <a href="https://huggingface.co/city96/umt5-xxl-encoder-gguf/blob/main/umt5-xxl-encoder-Q8_0.gguf">umt5-xxl-encoder-Q8_0.gguf</a><br>置く場所: models の中の <b>text_encoders</b></li><li>絵に直す部品 (254MB): <a href="https://huggingface.co/Comfy-Org/Wan-2.1/blob/main/split_files/vae/wan_2.1_vae.safetensors">wan_2.1_vae.safetensors</a><br>置く場所: models の中の <b>vae</b></li></ul></li>
+<li>スタートから Windows PowerShell を開いて、道具のフォルダへ移る<pre class="ln" tabindex="0">cd ~\Downloads\sd-*cuda12-x64</pre></li>
+<li>動画を作る。終わると、道具のフォルダに wan21.avi ができる<pre class="ln" tabindex="0">.\sd-cli.exe -M vid_gen --diffusion-model models\diffusion_models\wan2.1_t2v_1.3B_fp16.safetensors --vae models\vae\wan_2.1_vae.safetensors --t5xxl models\text_encoders\umt5-xxl-encoder-Q8_0.gguf -p &quot;A red toy train running along a wooden track on a table, moving from left to right, side view, soft daylight&quot; -n &quot;色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部， 畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走&quot; -W 832 -H 480 --video-frames 33 --fps 16 --steps 50 --cfg-scale 6.0 --sampling-method euler --flow-shift 8 -s 42 -o wan21.avi</pre></li>
+</ol>
+<p>文を替える時は、-p の後の英語を書きかえます。-n の後の中国語は、出てほしくない物を並べた文で、道具の見本にある物です。</p>
+<h3>FastWan2.2</h3>
+<ol>
+<li>部品を 3 つ取る。文を読む部品は、Wan2.1 と同じ物<ul><li>動画を作る AI (軽くする前) (約 10GB): <a href="https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/blob/main/transformer/diffusion_pytorch_model.safetensors">diffusion_pytorch_model.safetensors</a><br>置く場所: ダウンロードのフォルダのまま</li><li>文を読む部品 (約 6GB): <a href="https://huggingface.co/city96/umt5-xxl-encoder-gguf/blob/main/umt5-xxl-encoder-Q8_0.gguf">umt5-xxl-encoder-Q8_0.gguf</a><br>置く場所: models の中の <b>text_encoders</b></li><li>絵に直す部品 (約 1.4GB): <a href="https://huggingface.co/Comfy-Org/Wan-2.2/blob/main/split_files/vae/wan2.2_vae.safetensors">wan2.2_vae.safetensors</a><br>置く場所: models の中の <b>vae</b></li></ul></li>
+<li>道具のフォルダへ移る<pre class="ln" tabindex="0">cd ~\Downloads\sd-*cuda12-x64</pre></li>
+<li>初めの 1 回だけ、AI を軽くする (約 10GB が約 5.3GB になる)<pre class="ln" tabindex="0">.\sd-cli.exe -M convert --diffusion-model ..\diffusion_pytorch_model.safetensors -o models\diffusion_models\fastwan_ti2v_5b_q8_0.gguf --type q8_0</pre></li>
+<li>動画を作る。終わると、道具のフォルダに fastwan.avi ができる<pre class="ln" tabindex="0">.\sd-cli.exe -M vid_gen --diffusion-model models\diffusion_models\fastwan_ti2v_5b_q8_0.gguf --vae models\vae\wan2.2_vae.safetensors --t5xxl models\text_encoders\umt5-xxl-encoder-Q8_0.gguf -p &quot;A red toy train running along a wooden track on a table, moving from left to right, side view, soft daylight&quot; -W 832 -H 480 --video-frames 33 --fps 24 --steps 3 --cfg-scale 1 --sampling-method lcm --sigmas &quot;1,0.757,0.522,0&quot; --vae-tiling --vae-tile-size 256x256 --flash-attn &quot;off,diffusion=on&quot; -s 42 -o fastwan.avi</pre></li>
+</ol>
+<h3>グラボの無いノートの時</h3>
+<p>道具は、同じページの win-vulkan-x64.zip を使います。道具のフォルダへ移る行の cuda12-x64 を vulkan-x64 に替えます。FastWan2.2 の 2 行は、同じ物です。</p>
+<p>確かめた事 (2026 年 12 月 27 日): RTX 5090 の PC で Wan2.1 と FastWan2.2 の行を、グラボの無いノートで FastWan2.2 の 2 行を、書いたとおりに入れて動画ができました。ほかの PC では、手で入れる所までは試していません。</p>
+</section>
+<section class="block" aria-labelledby="t-mark">
+<h2 id="t-mark">判定の意味</h2>
+<dl>
+<div><dt><span class="mk a">◎</span></dt><dd>5 分以内にできた</dd></div>
+<div><dt><span class="mk b">○</span></dt><dd>30 分以内にできた</dd></div>
+<div><dt><span class="mk c">△</span></dt><dd>60 分以内にできた</dd></div>
+<div><dt><span class="mk x">止</span></dt><dd>60 分たっても終わらず、こちらが止めた。できないという意味ではない</dd></div>
+</dl>
+<p>この線は、測る前に決めました。</p>
+</section>
+<section class="block" aria-labelledby="t-read">
+<h2 id="t-read">読む時の注意</h2>
+<ul>
+<li>判定は、待つ時間だけで付けました。動画の良さは入っていません。</li>
+<li>2 つの AI は、動画の長さも計算の回数も違います。同じ仕事の速さくらべではありません。</li>
+<li>「浜辺を走るコーギー」の文では、この設定では、2 つの AI のどちらでも、犬と言える動画は出ませんでした。文を替えた時は試していません。</li>
+<li>それぞれ 1 台の PC で測った数です。同じ部品の PC でも、空いているメモリや設定で変わります。</li>
+<li>メモリが 12GB より少ないグラボ・写真から動画を作る使い方・人が出る動画・音・長い動画は試していません。</li>
+<li>Mac: FastWan2.2 は、計算 3 回が M1 Pro で 43 秒、M2 で 63 秒で終わり、その後の絵に直す所が 60 分で終わりませんでした。同じ所が遅いという<a href="https://github.com/leejet/stable-diffusion.cpp/issues/2542">報告</a>と、<a href="https://github.com/leejet/stable-diffusion.cpp/pull/2336">直す案</a>が出ています (2026 年 12 月 27 日の時点では、道具に入っていません)。この道具の今のバージョンでの話です。Mac 向けのほかの道具では試していません。</li>
+</ul>
+<details>
+<summary>測り方</summary>
+<ul>
+<li>2026 年 12 月 26 日から 27 日に、stable-diffusion.cpp (master-1307-0a45f1e) の公式の配布で測りました。</li>
+<li>どの PC も、832×480・33 コマ・同じ種 (42)・音なし。Wan2.1 は 1 秒 16 コマ、FastWan2.2 は 1 秒 24 コマ。</li>
+<li>文は 2 つ。「A red toy train running along a wooden track on a table, moving from left to right, side view, soft daylight」(机の上の木の線路を走る、赤いおもちゃの列車) と「A corgi running along a sandy beach from left to right, side view, small waves behind, bright morning light」(朝の砂浜を走るコーギー)。</li>
+<li>5 分以内に終わる組は、文ごとに 3 回測って真ん中の数。ほかは 1 回です。AI を読む時間も入っています。</li>
+<li>同じ文・同じ種でも、PC が違うと同じ動画にはなりませんでした。グラボのある 5 台は、作り直しても同じ動画でした。グラボの無いノートは、1 回くらべた時、同じ物で作り直しても少しだけ違いました。</li>
+</ul>
+</details>
+<details>
+<summary>1 本ごとの秒 (できた組だけ)</summary>
+<div class="wrap" tabindex="0" role="region" aria-label="1 本ごとの秒">
+<table class="lic">
+<thead><tr><th scope="col">PC</th><th scope="col">AI と文</th><th scope="col">1 本ごとの秒</th><th scope="col">計算 1 回の秒</th><th scope="col">絵に直す秒 (1 本目)</th></tr></thead>
+<tbody><tr><th scope="row">RTX 5090</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">24.66 / 10.36 / 10.4</td><td data-l="計算 1 回の秒">0.24</td><td data-l="絵に直す秒 (1 本目)">5.52</td></tr><tr><th scope="row">RTX 5090</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">11.38 / 10.58 / 10.61</td><td data-l="計算 1 回の秒">0.24</td><td data-l="絵に直す秒 (1 本目)">5.52</td></tr><tr><th scope="row">RTX 5090</th><td data-l="AI と文">Wan2.1・列車</td><td data-l="1 本ごとの秒">57.46 / 57.52 / 58.08</td><td data-l="計算 1 回の秒">1.01</td><td data-l="絵に直す秒 (1 本目)">3</td></tr><tr><th scope="row">RTX 5090</th><td data-l="AI と文">Wan2.1・犬</td><td data-l="1 本ごとの秒">57.79 / 57.73 / 57.83</td><td data-l="計算 1 回の秒">1.02</td><td data-l="絵に直す秒 (1 本目)">2.93</td></tr><tr><th scope="row">RTX 5080</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">14.27 / 14.18 / 14.18</td><td data-l="計算 1 回の秒">0.39</td><td data-l="絵に直す秒 (1 本目)">8.99</td></tr><tr><th scope="row">RTX 5080</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">14.18 / 14.15 / 14.19</td><td data-l="計算 1 回の秒">0.39</td><td data-l="絵に直す秒 (1 本目)">8.97</td></tr><tr><th scope="row">RTX 5080</th><td data-l="AI と文">Wan2.1・列車</td><td data-l="1 本ごとの秒">100.19 / 99.95 / 99.9</td><td data-l="計算 1 回の秒">1.82</td><td data-l="絵に直す秒 (1 本目)">4.72</td></tr><tr><th scope="row">RTX 5080</th><td data-l="AI と文">Wan2.1・犬</td><td data-l="1 本ごとの秒">99.94 / 99.9 / 99.99</td><td data-l="計算 1 回の秒">1.83</td><td data-l="絵に直す秒 (1 本目)">4.7</td></tr><tr><th scope="row">RTX 5070 Ti</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">42.43 / 20.42 / 19.8</td><td data-l="計算 1 回の秒">0.49</td><td data-l="絵に直す秒 (1 本目)">13.23</td></tr><tr><th scope="row">RTX 5070 Ti</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">20.07 / 20.07 / 19.82</td><td data-l="計算 1 回の秒">0.49</td><td data-l="絵に直す秒 (1 本目)">10.62</td></tr><tr><th scope="row">RTX 5070 Ti</th><td data-l="AI と文">Wan2.1・列車</td><td data-l="1 本ごとの秒">119.34 / 118.92 / 119.19</td><td data-l="計算 1 回の秒">2.14</td><td data-l="絵に直す秒 (1 本目)">5.52</td></tr><tr><th scope="row">RTX 5070 Ti</th><td data-l="AI と文">Wan2.1・犬</td><td data-l="1 本ごとの秒">119.31 / 119.56 / 119.14</td><td data-l="計算 1 回の秒">2.14</td><td data-l="絵に直す秒 (1 本目)">5.52</td></tr><tr><th scope="row">RTX 5060 Ti</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">27.86 / 27.86 / 27.79</td><td data-l="計算 1 回の秒">0.93</td><td data-l="絵に直す秒 (1 本目)">20.82</td></tr><tr><th scope="row">RTX 5060 Ti</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">27.61 / 27.62 / 27.96</td><td data-l="計算 1 回の秒">0.93</td><td data-l="絵に直す秒 (1 本目)">20.79</td></tr><tr><th scope="row">RTX 5060 Ti</th><td data-l="AI と文">Wan2.1・列車</td><td data-l="1 本ごとの秒">225.59 / 226.47 / 226.56</td><td data-l="計算 1 回の秒">4.22</td><td data-l="絵に直す秒 (1 本目)">11.19</td></tr><tr><th scope="row">RTX 5060 Ti</th><td data-l="AI と文">Wan2.1・犬</td><td data-l="1 本ごとの秒">226.6 / 226.92 / 227.05</td><td data-l="計算 1 回の秒">4.23</td><td data-l="絵に直す秒 (1 本目)">11.23</td></tr><tr><th scope="row">RTX 3060</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">58.85 / 57.8 / 58.03</td><td data-l="計算 1 回の秒">1.58</td><td data-l="絵に直す秒 (1 本目)">40.29</td></tr><tr><th scope="row">RTX 3060</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">57.8 / 58.34 / 58.23</td><td data-l="計算 1 回の秒">1.54</td><td data-l="絵に直す秒 (1 本目)">39.99</td></tr><tr><th scope="row">RTX 3060</th><td data-l="AI と文">Wan2.1・列車</td><td data-l="1 本ごとの秒">376</td><td data-l="計算 1 回の秒">6.92</td><td data-l="絵に直す秒 (1 本目)">17.15</td></tr><tr><th scope="row">RTX 3060</th><td data-l="AI と文">Wan2.1・犬</td><td data-l="1 本ごとの秒">374.85</td><td data-l="計算 1 回の秒">6.92</td><td data-l="絵に直す秒 (1 本目)">17.03</td></tr><tr><th scope="row">ノート (グラボなし)</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">353.23</td><td data-l="計算 1 回の秒">14.93</td><td data-l="絵に直す秒 (1 本目)">293.72</td></tr><tr><th scope="row">ノート (グラボなし)</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">357.39</td><td data-l="計算 1 回の秒">14.78</td><td data-l="絵に直す秒 (1 本目)">299.6</td></tr><tr><th scope="row">デスクトップ (グラボなし)</th><td data-l="AI と文">FastWan2.2・列車</td><td data-l="1 本ごとの秒">2618.54</td><td data-l="計算 1 回の秒">105.82</td><td data-l="絵に直す秒 (1 本目)">2281.22</td></tr><tr><th scope="row">デスクトップ (グラボなし)</th><td data-l="AI と文">FastWan2.2・犬</td><td data-l="1 本ごとの秒">2618.81</td><td data-l="計算 1 回の秒">105.59</td><td data-l="絵に直す秒 (1 本目)">2278.71</td></tr></tbody>
+</table>
+</div>
+</details>
+</section>
+<section class="block" aria-labelledby="t-lic">
+<h2 id="t-lic">使った AI と、使う決まり (ライセンス)</h2>
+<div class="wrap" tabindex="0" role="region" aria-labelledby="cap-lic">
+<table class="lic">
+<caption id="cap-lic">2026 年 12 月 27 日に見た表示です。使う前に、リンクの先で今の決まりを確かめてください。</caption>
+<thead><tr><th scope="col">AI と作者</th><th scope="col">使う決まり</th><th scope="col">使ったファイル</th></tr></thead>
+<tbody><tr><th scope="row">Wan2.1 (Wan-AI)</th><td data-l="使う決まり"><a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B">Apache 2.0</a></td><td data-l="使ったファイル">Comfy-Org が形だけ変えたファイル<ul><li>wan2.1_t2v_1.3B_fp16.safetensors<br><small>sha256: be531024cd9018cb5b48c40cfbb6a6191645b1c792eb8bf4f8c1c6e10f924dc5</small></li><li>wan_2.1_vae.safetensors<br><small>sha256: 2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b</small></li></ul></td></tr><tr><th scope="row">FastWan2.2 (FastVideo)</th><td data-l="使う決まり"><a href="https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers">Apache 2.0</a></td><td data-l="使ったファイル">本体は作者のファイルを自分で軽くする。絵に直す部品は Comfy-Org が形だけ変えたファイル<ul><li>diffusion_pytorch_model.safetensors</li><li>wan2.2_vae.safetensors<br><small>sha256: e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156</small></li></ul></td></tr><tr><th scope="row">文を読む部品 umt5-xxl (Google)</th><td data-l="使う決まり"><a href="https://huggingface.co/google/umt5-xxl">Apache 2.0</a></td><td data-l="使ったファイル">city96 が軽くした形<ul><li>umt5-xxl-encoder-Q8_0.gguf<br><small>sha256: 2521d4de0bf9e1cc6549866463ceae85e4ec3239bc6063f7488810be39033bbc</small></li></ul></td></tr></tbody>
+</table>
+</div>
+</section>
+<section class="block" aria-labelledby="t-link">
+<h2 id="t-link">もとの動画と、ほかのページ</h2>
+<ul>
+<li><a href="https://satsuki-c6s.github.io/home-ai-guide/gemma4-8pcs/">1 本目の早見表 (文章を書く AI の Gemma 4・8 台)</a></li>
+<li><a href="https://satsuki-c6s.github.io/home-ai-guide/image-8pcs/">2 本目の早見表 (画像を作る AI・8 台)</a></li>
+<li><a href="https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1307-0a45f1e">使った道具 stable-diffusion.cpp (master-1307-0a45f1e・MIT)</a></li>
+</ul>
+</section>
+<footer><p>さつきのOSS研究室</p></footer>
+</main>
+</body>
+</html>

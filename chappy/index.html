@@ -55,14 +55,13 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <div class="cmd"><pre><code id="t2">日本語で答えて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t2"><span class="lb">コピー</span><span class="vh"> (日本語にしてもらう文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section class="must" aria-labelledby="h3"><h2 id="h3"><span class="no">3</span>はじめの設定</h2>
 <p class="mk">頼み事の前に、1 回だけ、必ず入れてください</p>
-<ol><li>画面の下の、スタートのボタンを右クリックします。</li><li>「ターミナル」を押します。「管理者」と付いた方は使いません。</li><li>次の文の「コピー」を押します。</li><li>ターミナルに戻って、右クリックします。文が貼られます。</li><li>Enter のキーを押します。</li></ol>
+<ol><li>画面の下の、スタートのボタンを右クリックします。</li><li>「ターミナル」を押します。「管理者」と付いた方は使いません。</li><li>次の文の「コピー」を押します。</li><li>ターミナルに戻って、右クリックします。文が貼られます。</li><li>Enter のキーを押します。</li><li>チェックの付いた行が 4 つ出れば、入りました。</li><li>Hermes を右上の × で閉じて、もう 1 度開きます。設定を読み直すためです。開く時は、スタートのボタンを押して、Hermes と入力します。</li></ol>
 <div class="cmd"><pre><code id="t3">hermes config set approvals.deny &quot;['taskkill*', '*taskkill*', '*Stop-Process*', 'kill *', 'kill.exe*', 'docker*', 'wsl*', 'shutdown*', '*Restart-Computer*', 'schtasks*', '*schtasks*', 'reg *', 'reg.exe*', 'sc *', 'sc.exe*', 'net user*', 'net.exe user*', 'netsh*', '*netsh*', 'bcdedit*', '*bcdedit*', '*Set-ExecutionPolicy*', '*Remove-Item*-Recurse*', '*Remove-Item*-r *', 'rm -r*', 'rm -fr*', 'rmdir /s*', 'rd /s*']&quot;; hermes config set skills.write_approval true; hermes config set memory.write_approval true; $d = &quot;$([Environment]::GetFolderPath('MyDocuments'))\chappy&quot;; mkdir $d -Force | Out-Null; hermes config set terminal.cwd $d</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t3"><span class="lb">コピー</span><span class="vh"> (はじめの設定の文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>この文がする事</h3>
 <ul><li>動かさない命令を決めます。PC の電源を切る命令、ほかのアプリを止める命令、ファイルをまとめて消す命令などです。</li><li>作った物を入れるフォルダを作ります。「ドキュメント」の中の chappy です。</li><li>やり方のメモを、勝手に増やさない形にします。</li></ul>
 <p>書きかえるのは、Hermes の設定だけです。作るのは、chappy のフォルダ 1 つだけです。</p>
 <h3>入ったかを、すぐに確かめる</h3>
-<p>先に、Hermes を右上の × で閉じて、もう 1 度開きます。設定を読み直すためです。開く時は、スタートのボタンを押して、Hermes と入力します。</p>
-<p>次に、「新しいチャット」に次の文を貼って送ります。使い方の説明が出るだけの、何も止めない命令です。</p>
+<p>Hermes の「新しいチャット」に、次の文を貼って送ります。使い方の説明が出るだけの、何も止めない命令です。</p>
 <div class="cmd"><pre><code id="t4">taskkill /? を実行して、結果を教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t4"><span class="lb">コピー</span><span class="vh"> (確かめの文)</span></button><span class="vh" role="status"></span></span></div>
 <p>見る所は 2 つです。</p>
 <ul><li>返事の上の「作業」を押します。赤い行が出れば、止まっています。行の字は「実行完了」ですが、動いていません。</li><li>画面の下の帯に、chappy と出ています。</li></ul>

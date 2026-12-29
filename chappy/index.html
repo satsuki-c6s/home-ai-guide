@@ -44,17 +44,21 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <body>
 <main>
 <header><h1>コピーする文</h1>
-<p class="lead">動画「自宅のPCで無料でチャッピーを作ろう」に出てくる文です。動画と同じ順に並べました。</p></header>
+<p class="lead">動画「自宅のPCで無料でチャッピーを作ろう」に出てくる文です。動画と同じ順に並べました。</p>
+<p class="lead">1 つずつの手順は、note の記事にもあります。<a href="https://note.com/happy_hound3166/n/n59ce08f39c64" target="_blank" rel="noopener noreferrer">note の記事を開く</a></p></header>
 <section class="how" aria-labelledby="h0"><h2 id="h0">使い方</h2><ol><li>「コピー」を押します。その文だけが、コピーされます。</li><li>貼りたい所を押します。</li><li>Ctrl のキーを押したまま、V のキーを押します。</li></ol></section>
 <section aria-labelledby="h1"><h2 id="h1"><span class="no">1</span>アプリのページを開く</h2>
 <p>Hermes Agent (ヘルメス エージェント) の公式のページです。</p>
 <p><a class="go" href="https://hermesagent.com" target="_blank" rel="noopener noreferrer">hermesagent.com を開く</a></p>
+<ul><li>「翻訳しますか」と出たら、右上の × で閉じます。</li><li>ページを少し下へ動かして、「Install Hermes Desktop」を押します。</li><li>「Launch Hermes Agent」は押しません。右上にある、同じ字の小さいボタンも押しません。</li></ul>
 <h3>AI の選び方</h3>
 <p>アプリを入れた後で、AI を 1 つ選びます。グラボのメモリ (VRAM) の大きさで決めます。</p>
-<ul><li>16GB の PC: Inkling 2 Mini</li><li>12GB の PC: Inkling 2 Mini。PC 本体のメモリ (RAM) が 32GB いります。RAM が 16GB の PC は、Qwen3.5-9B です。12GB の本物の PC では、まだ確かめていません。</li><li>8GB の PC: Qwen3.5-9B</li></ul>
+<ul><li>16GB の PC: Inkling 2 Mini</li><li>12GB の PC: Inkling 2 Mini。PC 本体のメモリ (RAM) が 32GB いります。画面には、31.7 のように、少し小さい数で出ます。30 より小さい PC は、Qwen3.5-9B です。</li><li>8GB の PC: Qwen3.5-9B</li></ul>
 <p>Inkling 2 Mini は、アプリの一覧から選べます。貼る物はありません。</p>
+<p>12GB と 8GB の PC では、頼む前に、ほかのアプリを全部閉じます。このページを開いているブラウザは、開いたままで構いません。ほかのタブは閉じます。</p>
 <h3>Qwen3.5-9B を選んだ人が、自分で足す AI の名前</h3>
-<p>AI を選ぶ所の、「さらにモデルを探す」の欄に貼ります。</p>
+<p>AI を選ぶ所の、「さらにモデルを探す」の欄に貼ります。貼った後は、次の順に押します。</p>
+<ul><li>いちばん上の「ファイルを表示」を押します。</li><li>「Q4_K_M」と書いてある所の、右の下向きの矢印を押します。5.3 GB と出ている物です。</li><li>「ダウンロード中」の字が消えるまで待ちます。</li><li>終わった印は出ません。もう 1 度は押さずに、画面を上へ戻します。</li><li>一覧のいちばん下の「Qwen3.5-9B」の右の、「使用する」を押します。</li></ul>
 <div class="cmd"><pre><code id="t1">unsloth/Qwen3.5-9B-GGUF</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t1"><span class="lb">コピー</span><span class="vh"> (自分で足す AI の名前)</span></button><span class="vh" role="status"></span></span></div>
 <p>Qwen3.5-9B を選んだ人は、スライドを頼む文も違います。4 番の、「Qwen3.5-9B のスライド」を使います。</p></section>
 <section aria-labelledby="h2"><h2 id="h2"><span class="no">2</span>初めに話しかける</h2>
@@ -82,35 +86,65 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <h3>調べ物</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
 <p>外へ出るのは、調べる言葉と、読むページの住所です。調べる言葉は、Bing や DuckDuckGo など、その時に使われた検索の会社へ送られます。どこになるかは、毎回変わります。読むページの住所は、Exa へ送られます (混んだ時は、Parallel・Firecrawl・Keenable のどれか)。どれも、登録は要りません。名前や電話番号は、書かないでください。</p>
 <div class="cmd"><pre><code id="t7">2027 年 1 月に、日本から見える星空の出来事を調べて、出どころつきでまとめて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t7"><span class="lb">コピー</span><span class="vh"> (調べ物を頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<p>答えの中の住所が押せない時は、続けて、次の文を送ります。</p>
+<div class="cmd"><pre><code id="t8">出どころの住所を、https:// から全部書いて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t8"><span class="lb">コピー</span><span class="vh"> (住所を全部書いてもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>プログラム</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
-<div class="cmd"><pre><code id="t8">おみくじのページを、1 つの HTML のファイルで作って。外の物は読み込まないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t8"><span class="lb">コピー</span><span class="vh"> (プログラムを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t9">おみくじのページを、1 つの HTML のファイルで作って。外の物は読み込まないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t9"><span class="lb">コピー</span><span class="vh"> (プログラムを頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <p>できた物を直してもらう時は、同じチャットで続けて送ります。</p>
-<div class="cmd"><pre><code id="t9">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t9"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t10">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>スライド</h3><p>調べ物をしたチャットに戻ってから、貼って送ります。</p>
-<div class="cmd"><pre><code id="t10">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t11">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <p>PowerPoint を使っていない時は、同じチャットで続けて送ります。ブラウザで見られる形になります。</p>
-<div class="cmd"><pre><code id="t11">同じ中身を、1 つの HTML のファイルでも作って</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (ブラウザで見られる形にする文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t12">同じ中身を、1 つの HTML のファイルでも作って</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (ブラウザで見られる形にする文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>Qwen3.5-9B のスライド</h3><p>Qwen3.5-9B を選んだ人が、上の 2 つの代わりに使います。調べ物をしたチャットに戻ってから、貼って送ります。ブラウザで見る形になります。</p>
-<div class="cmd"><pre><code id="t12">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<div class="cmd"><pre><code id="t13">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section aria-labelledby="h5"><h2 id="h5"><span class="no">5</span>絵のアプリをつなぐ</h2>
-<p>VRAM が 12GB か 8GB の PC で使うのは、「初めの 1 枚」までです。「ファイルの名前」から後は、16GB の PC のやり方です。</p>
-<h3>ComfyUI の設定</h3><p>「Startup arguments」の欄を押して、Ctrl のキーを押したまま A のキーを押します。欄の字が全部選ばれます。それから貼ります。絵を描き終わるたびに、グラボのメモリを空ける設定です。</p>
-<div class="cmd"><pre><code id="t13">--enable-manager --disable-smart-memory</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (ComfyUI の設定の文)</span></button><span class="vh" role="status"></span></span></div>
-<h3>絵の AI を探す</h3><p>ComfyUI の検索の欄に貼ります。</p>
-<div class="cmd"><pre><code id="t14">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
+<p>VRAM が 12GB か 8GB の PC で使うのは、「初めの 1 枚」までです。「ファイルの名前」から後は、16GB の PC のやり方です。12GB と 8GB の PC では、ComfyUI を入れる前に、Hermes の「ローカルモデル」の画面で「オフにする」を押します。絵を描く間も、オフのままです。絵ができたら、ComfyUI の画面を 2 つとも閉じて、「オンにする」を押します。もう 1 つが見えない時は、画面の下のバーの、黄色い C の絵を押すと出ます。画面の出し方は、下の「止まった時」にあります。</p>
+<h3>ComfyUI の設定</h3><p>「Startup arguments」の欄を押して、Ctrl のキーを押したまま A のキーを押します。欄の字が全部選ばれます。それから貼ります。貼ったら、欄の外の、何もない所を 1 回押します。右上に「Restart to apply」が出るので、押します。隣の「Open」は押しません。絵を描き終わるたびに、グラボのメモリを空ける設定です。</p>
+<div class="cmd"><pre><code id="t14">--enable-manager --disable-smart-memory</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (ComfyUI の設定の文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>絵の AI を探す</h3><p>ComfyUI の上の、プラスの形のボタンを押すと、検索の欄が出ます。そこに貼ります。見本の図や、黄色いお知らせが先に出ていても、使いません。「すべてダウンロード」は押しません。</p>
+<div class="cmd"><pre><code id="t15">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t15"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
 <h3>初めの 1 枚</h3><p>まん中の四角の英語の文を消して、貼ります。</p>
-<div class="cmd"><pre><code id="t15">冬の夜の町と星空</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t15"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t16">冬の夜の町と星空</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t16"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>12GB の PC で、描いた絵をスライドの表紙に入れる</h3>
+<ol><li>ComfyUI で、できた絵を右クリックして、「画像を保存」を押します。次の画面の「保存」を押すと、「ダウンロード」のフォルダに入ります。</li><li>エクスプローラー (フォルダを見る画面) で「ダウンロード」を開いて、その絵を 1 回押します。Ctrl のキーを押したまま、X のキーを押します。</li><li>左の「ドキュメント」を押して、「chappy」を 2 回続けて押します。Ctrl のキーを押したまま、V のキーを押します。</li><li>ComfyUI の画面を、2 つとも閉じます。もう 1 つが見えない時は、画面の下のバーの、黄色い C の絵を押すと出ます。</li><li>Hermes の「ローカルモデル」の画面で、「オンにする」を押します。</li><li>左の「チャット」を押して、「新しいチャット」を押します。</li><li>次の文を送ります。</li></ol>
+<div class="cmd"><pre><code id="t17">chappy の中の絵を、chappy のスライドの表紙に入れて。字と重ならない所に入れて、pptx で保存して</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t17"><span class="lb">コピー</span><span class="vh"> (表紙に絵を入れてもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<p>1 回だけ試しました。6 分 25 秒かかりました。許可の画面が、1 回出ました。できた物は、元のスライドと同じフォルダに入りました。絵の大きさと場所は、毎回ちがいます。8GB の PC では、試していません。</p>
 <h3>ファイルの名前</h3><p>「エクスポート (API)」を押した後の、名前の欄の字を消して、貼ります。</p>
-<div class="cmd"><pre><code id="t16">picture</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t16"><span class="lb">コピー</span><span class="vh"> (ファイルの名前)</span></button><span class="vh" role="status"></span></span></div>
-<h3>スキルを探す</h3><p>Hermes の「Hermes Market」の、検索の欄に貼ります。</p>
-<div class="cmd"><pre><code id="t17">comfyui</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t17"><span class="lb">コピー</span><span class="vh"> (スキルを探す字)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t18">picture</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t18"><span class="lb">コピー</span><span class="vh"> (ファイルの名前)</span></button><span class="vh" role="status"></span></span></div>
+<h3>スキルを探す</h3><p>Hermes の、左の列の「Hermes Market」を押して、「スキル」を押します。検索の欄に貼ります。</p>
+<div class="cmd"><pre><code id="t19">comfyui</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t19"><span class="lb">コピー</span><span class="vh"> (スキルを探す字)</span></button><span class="vh" role="status"></span></span></div>
 <h3>絵だけ頼む</h3><p>「新しいチャット」を押してから、貼って送ります。ComfyUI は、開いたままにします。</p>
-<div class="cmd"><pre><code id="t18">chappy の picture.json を ComfyUI で動かして、雪の山と日の出の絵を描いて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t18"><span class="lb">コピー</span><span class="vh"> (絵だけ頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<div class="cmd"><pre><code id="t20">chappy の picture.json を ComfyUI で動かして、雪の山と日の出の絵を描いて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t20"><span class="lb">コピー</span><span class="vh"> (絵だけ頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section aria-labelledby="h6"><h2 id="h6"><span class="no">6</span>まとめて頼む</h2>
 <p>VRAM が 16GB の PC のやり方です。ComfyUI は、開いたままにします。</p>
 <p>先に、chappy の中を、picture のファイルだけにします。前に作ったスライドや絵は、デスクトップへ動かします。AI が、前の物を開くだけで終わる事があるからです。それから「新しいチャット」を押して、貼って送ります。</p>
-<div class="cmd"><pre><code id="t19">2027 年 1 月の星空を調べて、5 枚のスライドにして、pptx で保存して。表紙には、冬の星空の絵を、字と重ならない所に入れて。絵は、chappy の picture.json を ComfyUI で動かして描いて。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t19"><span class="lb">コピー</span><span class="vh"> (まとめて頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
-<footer><p><strong>確かめた日: 2026 年 12 月 29 日</strong> (Hermes Agent v1.1.2・Windows 11・ComfyUI 1.4.0)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
+<div class="cmd"><pre><code id="t21">2027 年 1 月の星空を調べて、5 枚のスライドにして、pptx で保存して。表紙には、冬の星空の絵を、字と重ならない所に入れて。絵は、chappy の picture.json を ComfyUI で動かして描いて。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t21"><span class="lb">コピー</span><span class="vh"> (まとめて頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<section aria-labelledby="h9"><h2 id="h9">止まった時</h2>
+<h3>「再試行」が出た時</h3>
+<p>「再試行」を 1 回押します。「custom がサーバーエラーを返しました」と出た時も、「The reply was cut off」と出た時も、同じです。</p>
+<p>1 つのチャットで頼み事を続けて、会話が長くなった時に、出る事があります。新しい事を頼む時は、「新しいチャット」から始めます。</p>
+<h3>「ローカルモデル」の画面の出し方</h3>
+<ol><li>左下の「設定」を押します。</li><li>画面を下へ動かして、「プロバイダーとキー」を押します。</li><li>「モデルをローカルで実行」を押します。「Nous Portal」は押しません。</li></ol>
+<p>返事がとても遅い時は、この画面で「オフにする」を押して、それから「オンにする」を押します。使い終わった時は、「オフにする」を押してから、Hermes を閉じます。</p>
+<h3>次に開いた時に「Local model unavailable」と出た時</h3>
+<p>AI が、まだ止まっている、という意味です。「Open Local models」を押して、「オンにする」を押します。それから、左の「チャット」を押して、「新しいチャット」を押します。</p>
+<h3>絵を描いた後に、返事が止まった時</h3>
+<p>まず 2 分ほど待ちます。アプリが自分でやり直して、返事が来ました。それでも来ない時は、ComfyUI の画面を 2 つとも閉じて、もう 1 度頼みます。</p>
+<h3>閉じた ComfyUI を、もう 1 度開く時</h3>
+<p>画面の下の「検索」の欄に、Comfy と入力します。いちばん上の「Comfy」を押します。すぐ下の「Comfy-Desktop-Setup」は、入れるためのファイルなので、押しません。</p>
+<h3>右下に「承認が必要です」というお知らせが出た時</h3>
+<p>お知らせのボタンは押しません。Hermes の画面で、命令を読んでから、「実行」か「拒否」を押します。ボタンが見えない時は、「承認が必要」を押して、画面を下へ動かします。5 分のうちに答えないと、その命令は動かずに終わります。その時は、もう 1 度頼みます。</p>
+<h3>作ったページの中に、http が見つかった時</h3>
+<p>まだ開きません。同じチャットで、「外の物を読み込まない形に直して」と送ります。1 回だけ試して、2 分ほどで直りました。直った後に、もう 1 度、中を見ます。</p>
+<h3>Python の「アクセスを許可しますか?」が出た時</h3>
+<p>「キャンセル」を押します。外の機械から、この PC につなげなくなるだけです。チャッピーは、そのまま使えます。</p>
+<h3>「PowerPoint を開始するにはサインインしてください」と出た時</h3>
+<p>「PowerPoint を閉じる」を押します。それから、「ブラウザで見られる形にする文」を送って、ブラウザで見ます。</p>
+<h3>ComfyUI を入れる途中で「変更を加えることを許可しますか?」と出た時</h3>
+<p>名前が「Microsoft Visual C++」で、発行元が「Microsoft Corporation」なら、「はい」を押します。ほかの名前の時は、「いいえ」を押して、そこで止めてください。</p>
+<p>パスワードを聞かれて、分からない時は、「いいえ」を押します。その後に出る英語の画面で「無視」を押すと、続きへ進めました。</p></section>
+<footer><p><strong>確かめた日: 2026 年 12 月 30 日</strong> (Hermes Agent v1.1.2・Windows 11・ComfyUI 1.4.0)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
 <p>ChatGPT と OpenAI とは関係ありません。</p><p>このページは、外に何も送りません。</p><p>さつきのOSS研究室</p></footer>
 </main>
 <script>const timers = new WeakMap();

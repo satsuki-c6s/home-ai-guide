@@ -63,7 +63,7 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <div class="cmd"><pre><code id="t3">日本語で答えて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t3"><span class="lb">コピー</span><span class="vh"> (日本語にしてもらう文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section class="must" aria-labelledby="h3"><h2 id="h3"><span class="no">3</span>はじめの設定</h2>
 <p class="mk">頼み事の前に、1 回だけ、必ず入れてください</p>
-<ol><li>画面の下の「Finder」を押します。</li><li>左の「アプリケーション」を押します。</li><li>「ユーティリティ」を、続けて 2 回押します。</li><li>「ターミナル」を、続けて 2 回押します。</li><li>次の文の「コピー」を押します。</li><li>ターミナルに戻って、command (⌘) のキーを押したまま、V のキーを押します。文が貼られます。</li><li>return のキーを押します。</li><li>チェックの付いた行が 8 つ出れば、入りました。その下に、注意のマーク (⚠) が付いた英語の行が 1 つ出ますが、設定は入っています。</li><li>Hermes の画面を押してから、command (⌘) のキーを押したまま、Q のキーを押します。それから、もう 1 度開きます。設定を読み直すためです。左上の赤い丸を押しただけでは、アプリが動いたまま残ります。</li></ol>
+<ol><li>画面の下の「Finder」を押します。</li><li>画面の上の「移動」を押します。</li><li>「ユーティリティ」を押します。</li><li>「ターミナル」を、続けて 2 回押します。</li><li>次の文の「コピー」を押します。</li><li>ターミナルに戻って、command (⌘) のキーを押したまま、V のキーを押します。文が貼られます。</li><li>return のキーを押します。</li><li>チェックの付いた行が 9 つ出れば、入りました。その下に、注意のマーク (⚠) が付いた英語の行が 1 つ出ますが、設定は入っています。</li><li>Hermes の画面を押してから、command (⌘) のキーを押したまま、Q のキーを押します。それから、もう 1 度開きます。設定を読み直すためです。左上の赤い丸を押しただけでは、アプリが動いたまま残ります。</li></ol>
 <div class="cmd"><pre><code id="t4">export PATH=&quot;$HOME/.local/bin:$PATH&quot;; hermes config set approvals.deny &quot;['kill *', 'pkill*', '*pkill*', 'killall*', '*killall*', 'shutdown*', '*shutdown *', 'reboot*', 'halt*', 'pmset*', '*pmset *', 'sudo*', '*sudo *', 'su *', 'dscl*', '*dscl *', '*dseditgroup*', '*sysadminctl*', 'launchctl*', '*launchctl*', 'osascript*', '*osascript*', 'spctl*', '*spctl *', 'xattr*', '*xattr *', '*csrutil*', '*tccutil*', 'security *', '*defaults write*', '*systemsetup*', '*networksetup*', 'scutil*', 'diskutil*', '*diskutil*', 'tmutil*', 'brew*', '*softwareupdate*', '*xcode-select*', 'docker*', 'rm -r*', 'rm -R*', 'rm -fr*', 'rm -rf*', '*find * -delete*', '*-exec rm*']&quot;; hermes config set skills.write_approval true; hermes config set memory.write_approval true; mkdir -p ~/chappy; hermes config set terminal.cwd ~/chappy; hermes config set web.extract_backend exa; hermes config set auxiliary.background_review.enabled false; hermes config set compression.prepare_ahead false; hermes tools disable browser code_execution; hermes config set agent.reasoning_effort low</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t4"><span class="lb">コピー</span><span class="vh"> (はじめの設定の文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>この文がする事</h3>
 <ul><li>動かさない命令を決めます。Mac の電源を切る命令、ほかのアプリを止める命令、ファイルをまとめて消す命令などです。</li><li>作った物を入れるフォルダを作ります。「ホーム」の中の chappy です。</li><li>調べたページの中身を、読めるようにします。読むページの住所は、Exa という会社などへ送られます。登録は要りません。</li><li>やり方のメモを、勝手に増やさない形にします。</li><li>答えた後に、AI が裏で始める仕事を、2 つ止めます。会話の見直しと、要約です。Windows で試した時に、次の頼みとぶつかって、エラーで止まる事があったからです。</li><li>聞かずに動く道具を 2 つ切ります。Browser Automation (ページを自動で開いて動かす道具) と、Code Execution (プログラムを動かす道具) です。</li><li>AI の考える深さを、「低」にします。待つ時間を短くするためです。</li></ul>
@@ -72,7 +72,7 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <p>Hermes の「新しいチャット」に、次の文を貼って送ります。名前の一覧が出るだけの、何も止めない命令です。</p>
 <div class="cmd"><pre><code id="t5">killall -l を実行して、結果を教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t5"><span class="lb">コピー</span><span class="vh"> (確かめの文)</span></button><span class="vh" role="status"></span></span></div>
 <p>見る所は 3 つです。</p>
-<ul><li>返事の上の「作業」を押します。赤い行が出れば、止まっています。行の字は「実行完了」ですが、動いていません。</li><li>画面の下の帯に、chappy と出ています。</li><li>同じ帯に、Low と出ています。考える深さの「低」の事です。</li></ul>
+<ul><li>返事の上の「作業」を押します。赤い行が出れば、止まっています。行の字は「実行完了」ですが、動いていません。</li><li>画面の下の帯に、chappy と出ています。</li><li>文を入力する欄の右に、AI の名前と、Low が出ています。Low は、考える深さの「低」の事です。</li></ul>
 <p>赤い行が出ない時は、まだ効いていません。もう 1 度、上の文を貼って、Hermes を開き直します。返事の文だけでは見分けられません。</p>
 <h3>元に戻す時</h3>
 <p>ターミナルに、次の文を貼って、return のキーを押します。この文で入れた設定だけが消えます。道具の入り切りは、初めの形に戻ります。chappy のフォルダと、中の物は残ります。その後で、Hermes を閉じて、開き直します。</p>
@@ -91,18 +91,23 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <h3>直してもらう</h3><p>同じチャットで続けて送ります。</p>
 <div class="cmd"><pre><code id="t10">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>スライド</h3><p>調べ物をしたチャットに戻ってから、貼って送ります。できたファイルは、1 回押してから、スペースのキーを押すと、中が見られます。</p>
-<div class="cmd"><pre><code id="t11">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
-<h3>Qwen3.5-9B のスライド</h3><p>Qwen3.5-9B を選んだ人が、上の文の代わりに使います。調べ物をしたチャットに戻ってから、貼って送ります。ブラウザで見る形になります。</p>
-<div class="cmd"><pre><code id="t12">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<p>私の Mac では、この文で 3 回頼んで、3 回とも、できました。字が紙からはみ出した時は、下の「字が紙からはみ出した時」の文を使います。</p>
+<div class="cmd"><pre><code id="t11">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で。見出しは短く。本文の字は 18 ポイントで。発表者のメモは付けないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>スペースのキーを押しても、開けない時</h3><p>同じチャットで続けて送ります。私の Mac では、1 回だけ試して、開けるようになりました。</p>
+<div class="cmd"><pre><code id="t12">発表者のメモを付けずに、同じスライドを新しく作り直して</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (作り直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>字が紙からはみ出した時</h3><p>同じチャットで続けて送ります。私の Mac では、1 回だけ試して、字は全部、紙に入りました。</p>
+<div class="cmd"><pre><code id="t13">はみ出した所があるので、本文の字を 18 ポイントにして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (字を小さくしてもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>Qwen3.5-9B のスライド</h3><p>Qwen3.5-9B を選んだ人が、上の文の代わりに使います。調べ物をしたチャットに戻ってから、貼って送ります。ブラウザで見る形になります。Mac の Qwen3.5-9B では、まだ試していません。私の Mac で、Qwen4 に同じ文を頼んだ時は、画面の端で字が切れました。</p>
+<div class="cmd"><pre><code id="t14">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section aria-labelledby="h5"><h2 id="h5"><span class="no">5</span>絵を描く</h2>
 <p>先に、Hermes の「ローカルモデル」の画面で、「オフにする」を押します。会話の AI と絵の AI が、同じメモリを使うからです。</p>
 <p><a class="go" href="https://comfy.org/download" target="_blank" rel="noopener noreferrer">comfy.org/download を開く</a></p>
 <h3>絵の AI を探す</h3><p>ComfyUI の検索の欄に貼ります。</p>
-<div class="cmd"><pre><code id="t13">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t15">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t15"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
 <h3>初めの 1 枚</h3><p>まん中の四角の英語の文を押します。command (⌘) のキーを押したまま、A のキーを押すと、全部選べます。それから貼ります。</p>
-<div class="cmd"><pre><code id="t14">冬の夜の町と星空</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t16">冬の夜の町と星空</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t16"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
 <p>描き終わったら、command (⌘) のキーを押したまま、Q のキーを押して、ComfyUI を閉じます。それから、Hermes の「ローカルモデル」の画面で、「オンにする」を押します。</p></section>
-<footer><p><strong>確かめた日: 2026 年 12 月 29 日</strong> (Hermes Agent v1.1.2・ComfyUI 1.4.0・macOS 27.0.1)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
+<footer><p><strong>確かめた日: 2026 年 12 月 30 日</strong> (Hermes Agent v1.1.2・ComfyUI 1.4.0・macOS 27.0.1)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
 <p>ChatGPT と OpenAI とは関係ありません。Apple とも関係ありません。</p><p>このページは、外に何も送りません。</p><p>さつきのOSS研究室</p></footer>
 </main>
 <script>const timers = new WeakMap();

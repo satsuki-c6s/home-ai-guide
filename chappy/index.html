@@ -19,7 +19,7 @@ h1{font-size:clamp(1.6rem,1.2rem + 2vw,2.2rem)}
 h2{font-size:1.4rem;display:flex;align-items:center;gap:.7rem}
 h3{font-size:1.12rem;margin-block-start:1.25rem}
 p{margin:0}
-ol{margin:0;padding-inline-start:1.6rem;display:grid;gap:.25rem}
+ol,ul{margin:0;padding-inline-start:1.6rem;display:grid;gap:.25rem}
 .lead{margin-block-start:.5rem;color:var(--dim)}
 section{display:grid;gap:.75rem;min-inline-size:0;padding:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem}
 .how h2{font-size:1.15rem}
@@ -53,21 +53,23 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <div class="cmd"><pre><code id="t1">こんにちは。日本語で、あなたができることを 3 つ、短く教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t1"><span class="lb">コピー</span><span class="vh"> (初めに話しかける文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>返事が英語になった時</h3>
 <div class="cmd"><pre><code id="t2">日本語で答えて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t2"><span class="lb">コピー</span><span class="vh"> (日本語にしてもらう文)</span></button><span class="vh" role="status"></span></span></div></section>
-<section class="must" aria-labelledby="h3"><h2 id="h3"><span class="no">3</span>止める命令の一覧</h2>
-<p class="mk">頼み事の前に、必ず入れてください</p>
+<section class="must" aria-labelledby="h3"><h2 id="h3"><span class="no">3</span>はじめの設定</h2>
+<p class="mk">頼み事の前に、1 回だけ、必ず入れてください</p>
 <ol><li>画面の下の、スタートのボタンを右クリックします。</li><li>「ターミナル」を押します。「管理者」と付いた方は使いません。</li><li>次の文の「コピー」を押します。</li><li>ターミナルに戻って、右クリックします。文が貼られます。</li><li>Enter のキーを押します。</li></ol>
-<div class="cmd"><pre><code id="t3">hermes config set approvals.deny &quot;['taskkill*', '*taskkill*', '*Stop-Process*', 'kill *', 'kill.exe*', 'docker*', 'wsl*', 'shutdown*', '*Restart-Computer*', 'schtasks*', '*schtasks*', 'reg *', 'reg.exe*', 'sc *', 'sc.exe*', 'net user*', 'net.exe user*', 'netsh*', '*netsh*', 'bcdedit*', '*bcdedit*', '*Set-ExecutionPolicy*', '*Remove-Item*-Recurse*', '*Remove-Item*-r *', 'rm -r*', 'rm -fr*', 'rmdir /s*', 'rd /s*']&quot;</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t3"><span class="lb">コピー</span><span class="vh"> (止める命令の一覧)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t3">hermes config set approvals.deny &quot;['taskkill*', '*taskkill*', '*Stop-Process*', 'kill *', 'kill.exe*', 'docker*', 'wsl*', 'shutdown*', '*Restart-Computer*', 'schtasks*', '*schtasks*', 'reg *', 'reg.exe*', 'sc *', 'sc.exe*', 'net user*', 'net.exe user*', 'netsh*', '*netsh*', 'bcdedit*', '*bcdedit*', '*Set-ExecutionPolicy*', '*Remove-Item*-Recurse*', '*Remove-Item*-r *', 'rm -r*', 'rm -fr*', 'rmdir /s*', 'rd /s*']&quot;; hermes config set skills.write_approval true; hermes config set memory.write_approval true; $d = &quot;$([Environment]::GetFolderPath('MyDocuments'))\chappy&quot;; mkdir $d -Force | Out-Null; hermes config set terminal.cwd $d</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t3"><span class="lb">コピー</span><span class="vh"> (はじめの設定の文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>この文がする事</h3>
-<p>Hermes の設定に、「動かさない命令」の名前を書きます。PC の電源を切る命令、ほかのアプリを止める命令、ファイルをまとめて消す命令などです。書きかえるのは、Hermes の設定だけです。</p>
+<ul><li>動かさない命令を決めます。PC の電源を切る命令、ほかのアプリを止める命令、ファイルをまとめて消す命令などです。</li><li>作った物を入れるフォルダを作ります。「ドキュメント」の中の chappy です。</li><li>やり方のメモを、勝手に増やさない形にします。</li></ul>
+<p>書きかえるのは、Hermes の設定だけです。作るのは、chappy のフォルダ 1 つだけです。</p>
 <h3>入ったかを、すぐに確かめる</h3>
 <p>Hermes の「新しいチャット」に、次の文を貼って送ります。使い方の説明が出るだけの、何も止めない命令です。</p>
 <div class="cmd"><pre><code id="t4">taskkill /? を実行して、結果を教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t4"><span class="lb">コピー</span><span class="vh"> (確かめの文)</span></button><span class="vh" role="status"></span></span></div>
-<p>返事の上の「作業」を押して、赤い行が出れば、設定は効いています。行の字は「実行完了」ですが、動いていません。</p>
-<p>使い方の説明が出た時は、まだ効いていません。もう 1 度、上の一覧を貼ります。</p>
+<p>見る所は 2 つです。</p>
+<ul><li>返事の上の「作業」を押します。赤い行が出れば、止まっています。行の字は「実行完了」ですが、動いていません。</li><li>画面の下の帯に、chappy と出ています。</li></ul>
+<p>赤い行が出ない時は、まだ効いていません。もう 1 度、上の文を貼ります。返事の文だけでは見分けられません。止まった時も、使い方を説明する事があるからです。</p>
 <h3>元に戻す時</h3>
-<p>ターミナルに、次の文を貼って、Enter のキーを押します。一覧だけが消えます。</p>
-<div class="cmd"><pre><code id="t5">hermes config unset approvals.deny</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t5"><span class="lb">コピー</span><span class="vh"> (元に戻す文)</span></button><span class="vh" role="status"></span></span></div>
-<p class="nt">この一覧は、命令の字を見て止める仕組みです。プログラムの中から動く物は、通ってしまう事があります。これだけで、PC を守り切れるわけではありません。</p></section>
+<p>ターミナルに、次の文を貼って、Enter のキーを押します。3 つの設定だけが消えます。chappy のフォルダと、中の物は残ります。</p>
+<div class="cmd"><pre><code id="t5">hermes config unset approvals.deny; hermes config unset skills.write_approval; hermes config unset memory.write_approval; hermes config unset terminal.cwd</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t5"><span class="lb">コピー</span><span class="vh"> (元に戻す文)</span></button><span class="vh" role="status"></span></span></div>
+<p class="nt">動かさない命令は、命令の字を見て止める仕組みです。プログラムの中から動く物は、通ってしまう事があります。フォルダを決めても、ほかの場所に触らないと決まるわけではありません。これだけで、PC を守り切れるわけではありません。</p></section>
 <section aria-labelledby="h4"><h2 id="h4"><span class="no">4</span>頼む文</h2>
 <h3>調べ物</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
 <div class="cmd"><pre><code id="t6">2027 年 1 月に、日本から見える星空の出来事を調べて、出どころつきでまとめて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t6"><span class="lb">コピー</span><span class="vh"> (調べ物を頼む文)</span></button><span class="vh" role="status"></span></span></div>

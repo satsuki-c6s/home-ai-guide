@@ -48,41 +48,68 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <section class="how" aria-labelledby="h0"><h2 id="h0">使い方</h2><ol><li>「コピー」を押します。その文だけが、コピーされます。</li><li>貼りたい所を押します。</li><li>Ctrl のキーを押したまま、V のキーを押します。</li></ol></section>
 <section aria-labelledby="h1"><h2 id="h1"><span class="no">1</span>アプリのページを開く</h2>
 <p>Hermes Agent (ヘルメス エージェント) の公式のページです。</p>
-<p><a class="go" href="https://hermesagent.com" target="_blank" rel="noopener noreferrer">hermesagent.com を開く</a></p></section>
+<p><a class="go" href="https://hermesagent.com" target="_blank" rel="noopener noreferrer">hermesagent.com を開く</a></p>
+<h3>AI の選び方</h3>
+<p>アプリを入れた後で、AI を 1 つ選びます。グラボのメモリ (VRAM) の大きさで決めます。</p>
+<ul><li>16GB の PC: Inkling 2 Mini</li><li>12GB の PC: Inkling 2 Mini。PC 本体のメモリ (RAM) が 32GB いります。RAM が 16GB の PC は、Qwen3.5-9B です。12GB の本物の PC では、まだ確かめていません。</li><li>8GB の PC: Qwen3.5-9B</li></ul>
+<p>Inkling 2 Mini は、アプリの一覧から選べます。貼る物はありません。</p>
+<h3>Qwen3.5-9B を選んだ人が、自分で足す AI の名前</h3>
+<p>AI を選ぶ所の、「さらにモデルを探す」の欄に貼ります。</p>
+<div class="cmd"><pre><code id="t1">unsloth/Qwen3.5-9B-GGUF</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t1"><span class="lb">コピー</span><span class="vh"> (自分で足す AI の名前)</span></button><span class="vh" role="status"></span></span></div>
+<p>Qwen3.5-9B を選んだ人は、スライドを頼む文も違います。4 番の、「Qwen3.5-9B のスライド」を使います。</p></section>
 <section aria-labelledby="h2"><h2 id="h2"><span class="no">2</span>初めに話しかける</h2>
-<div class="cmd"><pre><code id="t1">こんにちは。日本語で、あなたができることを 3 つ、短く教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t1"><span class="lb">コピー</span><span class="vh"> (初めに話しかける文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t2">こんにちは。日本語で、あなたができることを 3 つ、短く教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t2"><span class="lb">コピー</span><span class="vh"> (初めに話しかける文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>返事が英語になった時</h3>
-<div class="cmd"><pre><code id="t2">日本語で答えて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t2"><span class="lb">コピー</span><span class="vh"> (日本語にしてもらう文)</span></button><span class="vh" role="status"></span></span></div></section>
+<div class="cmd"><pre><code id="t3">日本語で答えて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t3"><span class="lb">コピー</span><span class="vh"> (日本語にしてもらう文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section class="must" aria-labelledby="h3"><h2 id="h3"><span class="no">3</span>はじめの設定</h2>
 <p class="mk">頼み事の前に、1 回だけ、必ず入れてください</p>
 <ol><li>画面の下の、スタートのボタンを右クリックします。</li><li>「ターミナル」を押します。「管理者」と付いた方は使いません。</li><li>次の文の「コピー」を押します。</li><li>ターミナルに戻って、右クリックします。文が貼られます。</li><li>Enter のキーを押します。</li><li>チェックの付いた行が 8 つ出れば、入りました。</li><li>Hermes を右上の × で閉じて、もう 1 度開きます。設定を読み直すためです。開く時は、スタートのボタンを押して、Hermes と入力します。</li></ol>
-<div class="cmd"><pre><code id="t3">hermes config set approvals.deny &quot;['taskkill*', '*taskkill*', '*Stop-Process*', 'kill *', 'kill.exe*', 'docker*', 'wsl*', 'shutdown*', '*Restart-Computer*', 'schtasks*', '*schtasks*', 'reg *', 'reg.exe*', 'sc *', 'sc.exe*', 'net user*', 'net.exe user*', 'netsh*', '*netsh*', 'bcdedit*', '*bcdedit*', '*Set-ExecutionPolicy*', '*Remove-Item*-Recurse*', '*Remove-Item*-r *', 'rm -r*', 'rm -fr*', 'rmdir /s*', 'rd /s*']&quot;; hermes config set skills.write_approval true; hermes config set memory.write_approval true; $d = &quot;$([Environment]::GetFolderPath('MyDocuments'))\chappy&quot;; mkdir $d -Force | Out-Null; hermes config set terminal.cwd $d; hermes config set web.extract_backend exa; hermes config set auxiliary.background_review.enabled false; hermes config set compression.prepare_ahead false; hermes tools disable browser code_execution</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t3"><span class="lb">コピー</span><span class="vh"> (はじめの設定の文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t4">hermes config set approvals.deny &quot;['taskkill*', '*taskkill*', '*Stop-Process*', 'kill *', 'kill.exe*', 'docker*', 'wsl*', 'shutdown*', '*Restart-Computer*', 'schtasks*', '*schtasks*', 'reg *', 'reg.exe*', 'sc *', 'sc.exe*', 'net user*', 'net.exe user*', 'netsh*', '*netsh*', 'bcdedit*', '*bcdedit*', '*Set-ExecutionPolicy*', '*Remove-Item*-Recurse*', '*Remove-Item*-r *', 'rm -r*', 'rm -fr*', 'rmdir /s*', 'rd /s*']&quot;; hermes config set skills.write_approval true; hermes config set memory.write_approval true; $d = &quot;$([Environment]::GetFolderPath('MyDocuments'))\chappy&quot;; mkdir $d -Force | Out-Null; hermes config set terminal.cwd $d; hermes config set web.extract_backend exa; hermes config set auxiliary.background_review.enabled false; hermes config set compression.prepare_ahead false; hermes tools disable browser code_execution</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t4"><span class="lb">コピー</span><span class="vh"> (はじめの設定の文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>この文がする事</h3>
 <ul><li>動かさない命令を決めます。PC の電源を切る命令、ほかのアプリを止める命令、ファイルをまとめて消す命令などです。</li><li>作った物を入れるフォルダを作ります。「ドキュメント」の中の chappy です。</li><li>調べたページの中身を、読めるようにします。読むページの住所は、Exa という会社などへ送られます。登録は要りません。</li><li>やり方のメモを、勝手に増やさない形にします。</li><li>答えた後に、AI が裏で始める仕事を、2 つ止めます。会話の見直しと、要約です。次の頼みとぶつかって、エラーで止まる事があったからです。</li><li>聞かずに動く道具を 2 つ切ります。Browser Automation (ページを自動で開いて動かす道具) と、Code Execution (プログラムを動かす道具) です。</li></ul>
 <p>書きかえるのは、Hermes の設定だけです。作るのは、chappy のフォルダ 1 つだけです。</p>
 <h3>入ったかを、すぐに確かめる</h3>
 <p>Hermes の「新しいチャット」に、次の文を貼って送ります。使い方の説明が出るだけの、何も止めない命令です。</p>
-<div class="cmd"><pre><code id="t4">taskkill /? を実行して、結果を教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t4"><span class="lb">コピー</span><span class="vh"> (確かめの文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t5">taskkill /? を実行して、結果を教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t5"><span class="lb">コピー</span><span class="vh"> (確かめの文)</span></button><span class="vh" role="status"></span></span></div>
 <p>見る所は 2 つです。</p>
 <ul><li>返事の上の「作業」を押します。赤い行が出れば、止まっています。行の字は「実行完了」ですが、動いていません。</li><li>画面の下の帯に、chappy と出ています。</li></ul>
 <p>赤い行が出ない時は、まだ効いていません。もう 1 度、上の文を貼って、Hermes を開き直します。返事の文だけでは見分けられません。止まった時も、使い方を説明する事があるからです。</p>
 <h3>元に戻す時</h3>
 <p>ターミナルに、次の文を貼って、Enter のキーを押します。この文で入れた設定だけが消えます。道具の入り切りは、初めの形に戻ります。chappy のフォルダと、中の物は残ります。その後で、Hermes を閉じて、開き直します。</p>
-<div class="cmd"><pre><code id="t5">hermes config unset approvals.deny; hermes config unset skills.write_approval; hermes config unset memory.write_approval; hermes config unset terminal.cwd; hermes config unset web.extract_backend; hermes config unset auxiliary.background_review.enabled; hermes config unset compression.prepare_ahead; hermes config unset platform_toolsets.cli</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t5"><span class="lb">コピー</span><span class="vh"> (元に戻す文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t6">hermes config unset approvals.deny; hermes config unset skills.write_approval; hermes config unset memory.write_approval; hermes config unset terminal.cwd; hermes config unset web.extract_backend; hermes config unset auxiliary.background_review.enabled; hermes config unset compression.prepare_ahead; hermes config unset platform_toolsets.cli</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t6"><span class="lb">コピー</span><span class="vh"> (元に戻す文)</span></button><span class="vh" role="status"></span></span></div>
 <p class="nt">動かさない命令は、命令の字を見て止める仕組みです。プログラムの中から動く物は、通ってしまう事があります。フォルダを決めても、ほかの場所に触らないと決まるわけではありません。これだけで、PC を守り切れるわけではありません。</p></section>
 <section aria-labelledby="h4"><h2 id="h4"><span class="no">4</span>頼む文</h2>
 <h3>調べ物</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
 <p>外へ出るのは、調べる言葉と、読むページの住所です。調べる言葉は、Bing や DuckDuckGo など、その時に使われた検索の会社へ送られます。どこになるかは、毎回変わります。読むページの住所は、Exa へ送られます (混んだ時は、Parallel・Firecrawl・Keenable のどれか)。どれも、登録は要りません。名前や電話番号は、書かないでください。</p>
-<div class="cmd"><pre><code id="t6">2027 年 1 月に、日本から見える星空の出来事を調べて、出どころつきでまとめて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t6"><span class="lb">コピー</span><span class="vh"> (調べ物を頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t7">2027 年 1 月に、日本から見える星空の出来事を調べて、出どころつきでまとめて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t7"><span class="lb">コピー</span><span class="vh"> (調べ物を頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>プログラム</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
-<div class="cmd"><pre><code id="t7">おみくじのページを、1 つの HTML のファイルで作って。外の物は読み込まないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t7"><span class="lb">コピー</span><span class="vh"> (プログラムを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t8">おみくじのページを、1 つの HTML のファイルで作って。外の物は読み込まないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t8"><span class="lb">コピー</span><span class="vh"> (プログラムを頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <p>できた物を直してもらう時は、同じチャットで続けて送ります。</p>
-<div class="cmd"><pre><code id="t8">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t8"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t9">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t9"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>スライド</h3><p>調べ物をしたチャットに戻ってから、貼って送ります。</p>
-<div class="cmd"><pre><code id="t9">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t9"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t10">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <p>PowerPoint を使っていない時は、同じチャットで続けて送ります。ブラウザで見られる形になります。</p>
-<div class="cmd"><pre><code id="t10">同じ中身を、1 つの HTML のファイルでも作って</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (ブラウザで見られる形にする文)</span></button><span class="vh" role="status"></span></span></div></section>
-<footer><p><strong>確かめた日: 2026 年 12 月 29 日</strong> (Hermes Agent v1.1.2・Windows 11)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
+<div class="cmd"><pre><code id="t11">同じ中身を、1 つの HTML のファイルでも作って</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (ブラウザで見られる形にする文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>Qwen3.5-9B のスライド</h3><p>Qwen3.5-9B を選んだ人が、上の 2 つの代わりに使います。調べ物をしたチャットに戻ってから、貼って送ります。ブラウザで見る形になります。</p>
+<div class="cmd"><pre><code id="t12">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<section aria-labelledby="h5"><h2 id="h5"><span class="no">5</span>絵のアプリをつなぐ</h2>
+<p>VRAM が 12GB か 8GB の PC で使うのは、「初めの 1 枚」までです。「ファイルの名前」から後は、16GB の PC のやり方です。</p>
+<h3>ComfyUI の設定</h3><p>「Startup arguments」の欄を押して、Ctrl のキーを押したまま A のキーを押します。欄の字が全部選ばれます。それから貼ります。絵を描き終わるたびに、グラボのメモリを空ける設定です。</p>
+<div class="cmd"><pre><code id="t13">--enable-manager --disable-smart-memory</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (ComfyUI の設定の文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>絵の AI を探す</h3><p>ComfyUI の検索の欄に貼ります。</p>
+<div class="cmd"><pre><code id="t14">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
+<h3>初めの 1 枚</h3><p>まん中の四角の英語の文を消して、貼ります。</p>
+<div class="cmd"><pre><code id="t15">冬の夜の町と星空。人はいない</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t15"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
+<h3>ファイルの名前</h3><p>「エクスポート (API)」を押した後の、名前の欄の字を消して、貼ります。</p>
+<div class="cmd"><pre><code id="t16">picture</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t16"><span class="lb">コピー</span><span class="vh"> (ファイルの名前)</span></button><span class="vh" role="status"></span></span></div>
+<h3>スキルを探す</h3><p>Hermes の「Hermes Market」の、検索の欄に貼ります。</p>
+<div class="cmd"><pre><code id="t17">comfyui</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t17"><span class="lb">コピー</span><span class="vh"> (スキルを探す字)</span></button><span class="vh" role="status"></span></span></div>
+<h3>絵だけ頼む</h3><p>「新しいチャット」を押してから、貼って送ります。ComfyUI は、開いたままにします。</p>
+<div class="cmd"><pre><code id="t18">chappy の picture.json を ComfyUI で動かして、人のいない、雪の山と日の出の絵を描いて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t18"><span class="lb">コピー</span><span class="vh"> (絵だけ頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<section aria-labelledby="h6"><h2 id="h6"><span class="no">6</span>まとめて頼む</h2>
+<p>「新しいチャット」を押してから、貼って送ります。ComfyUI は、開いたままにします。VRAM が 16GB の PC のやり方です。</p>
+<div class="cmd"><pre><code id="t19">2027 年 1 月の星空を調べて、5 枚のスライドにして、pptx で保存して。表紙には、人のいない冬の星空の絵を、字と重ならない所に入れて。絵は、chappy の picture.json を ComfyUI で動かして描いて。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t19"><span class="lb">コピー</span><span class="vh"> (まとめて頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<footer><p><strong>確かめた日: 2026 年 12 月 29 日</strong> (Hermes Agent v1.1.2・Windows 11・ComfyUI 1.4.0)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
 <p>ChatGPT と OpenAI とは関係ありません。</p><p>このページは、外に何も送りません。</p><p>さつきのOSS研究室</p></footer>
 </main>
 <script>const timers = new WeakMap();

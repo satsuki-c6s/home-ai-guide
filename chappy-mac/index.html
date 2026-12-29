@@ -83,29 +83,31 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <h3>調べ物</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
 <p>外へ出るのは、調べる言葉と、読むページの住所です。調べる言葉は、Bing や DuckDuckGo など、その時に使われた検索の会社へ送られます。どこになるかは、毎回変わります。読むページの住所は、Exa へ送られます (混んだ時は、Parallel・Firecrawl・Keenable のどれか)。どれも、登録は要りません。名前や電話番号は、書かないでください。</p>
 <div class="cmd"><pre><code id="t7">2027 年 1 月に、日本から見える星空の出来事を調べて、出どころつきでまとめて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t7"><span class="lb">コピー</span><span class="vh"> (調べ物を頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<p>出どころの住所が、短くしか出ない時は、同じチャットで、続けて次の文を送ります。</p>
+<div class="cmd"><pre><code id="t8">出どころの住所を、https:// から全部書いて</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t8"><span class="lb">コピー</span><span class="vh"> (住所を全部書いてもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>プログラム</h3><p>「新しいチャット」を押してから、貼って送ります。</p>
-<div class="cmd"><pre><code id="t8">おみくじのページを、1 つの HTML のファイルで作って。外の物は読み込まないで。飾りは少なめで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t8"><span class="lb">コピー</span><span class="vh"> (プログラムを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t9">おみくじのページを、1 つの HTML のファイルで作って。外の物は読み込まないで。飾りは少なめで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t9"><span class="lb">コピー</span><span class="vh"> (プログラムを頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>中を確かめる</h3><p>できたページを開く前に、ターミナルに貼って、return のキーを押します。chappy の中のページに、外のページの住所が書かれているかを見る文です。何も書きかえません。</p>
-<div class="cmd"><pre><code id="t9">(cd ~/chappy &amp;&amp; ls *.html &amp;&amp; { grep -ohiE '(https?:)?//[a-z0-9.-]+\.[a-z]{2,}[^ &quot;&lt;&gt;)]*' *.html | grep -v 'www.w3.org' || echo '住所は見つかりませんでした'; })</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t9"><span class="lb">コピー</span><span class="vh"> (中を確かめる文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t10">(cd ~/chappy &amp;&amp; ls *.html &amp;&amp; { grep -ohiE '(https?:)?//[a-z0-9.-]+\.[a-z]{2,}[^ &quot;&lt;&gt;)]*' *.html | grep -v 'www.w3.org' || echo '住所は見つかりませんでした'; })</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (中を確かめる文)</span></button><span class="vh" role="status"></span></span></div>
 <p>「住所は見つかりませんでした」と出れば、次へ進めます。住所が出た時は、まだ開きません。Hermes に「外の物を読み込まない形に直して」と頼みます。「no matches found」と出た時は、chappy の中に、ページのファイルがありません。返事に書いてある場所を見ます。</p>
 <h3>直してもらう</h3><p>同じチャットで続けて送ります。</p>
-<div class="cmd"><pre><code id="t10">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t10"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t11">大吉の時だけ、背景を金色にして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>スライド</h3><p>調べ物をしたチャットに戻ってから、貼って送ります。できたファイルは、1 回押してから、スペースのキーを押すと、中が見られます。</p>
 <p>私の Mac では、この文で 3 回頼んで、3 回とも、できました。字が紙からはみ出した時は、下の「字が紙からはみ出した時」の文を使います。</p>
-<div class="cmd"><pre><code id="t11">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で。見出しは短く。本文の字は 18 ポイントで。発表者のメモは付けないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t11"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t12">さっき調べた事を、5 枚のスライドにして、pptx で保存して。背景は白、字は黒で。見出しは短く。本文の字は 18 ポイントで。発表者のメモは付けないで</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (スライドを頼む文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>スペースのキーを押しても、開けない時</h3><p>同じチャットで続けて送ります。私の Mac では、1 回だけ試して、開けるようになりました。</p>
-<div class="cmd"><pre><code id="t12">発表者のメモを付けずに、同じスライドを新しく作り直して</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t12"><span class="lb">コピー</span><span class="vh"> (作り直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t13">発表者のメモを付けずに、同じスライドを新しく作り直して</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (作り直してもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>字が紙からはみ出した時</h3><p>同じチャットで続けて送ります。私の Mac では、1 回だけ試して、字は全部、紙に入りました。</p>
-<div class="cmd"><pre><code id="t13">はみ出した所があるので、本文の字を 18 ポイントにして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t13"><span class="lb">コピー</span><span class="vh"> (字を小さくしてもらう文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t14">はみ出した所があるので、本文の字を 18 ポイントにして</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (字を小さくしてもらう文)</span></button><span class="vh" role="status"></span></span></div>
 <h3>Qwen3.5-9B のスライド</h3><p>Qwen3.5-9B を選んだ人が、上の文の代わりに使います。調べ物をしたチャットに戻ってから、貼って送ります。ブラウザで見る形になります。Mac の Qwen3.5-9B では、まだ試していません。私の Mac で、Qwen4 に同じ文を頼んだ時は、画面の端で字が切れました。</p>
-<div class="cmd"><pre><code id="t14">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t14"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
+<div class="cmd"><pre><code id="t15">さっき調べた事を、5 枚のスライドの形で、1 つの HTML のファイルにして。背景は白、字は黒で</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t15"><span class="lb">コピー</span><span class="vh"> (Qwen3.5-9B のスライドを頼む文)</span></button><span class="vh" role="status"></span></span></div></section>
 <section aria-labelledby="h5"><h2 id="h5"><span class="no">5</span>絵を描く</h2>
 <p>先に、Hermes の「ローカルモデル」の画面で、「オフにする」を押します。会話の AI と絵の AI が、同じメモリを使うからです。</p>
 <p><a class="go" href="https://comfy.org/download" target="_blank" rel="noopener noreferrer">comfy.org/download を開く</a></p>
 <h3>絵の AI を探す</h3><p>ComfyUI の検索の欄に貼ります。</p>
-<div class="cmd"><pre><code id="t15">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t15"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t16">Z-Image-Turbo Int8</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t16"><span class="lb">コピー</span><span class="vh"> (絵の AI を探す字)</span></button><span class="vh" role="status"></span></span></div>
 <h3>初めの 1 枚</h3><p>まん中の四角の英語の文を押します。command (⌘) のキーを押したまま、A のキーを押すと、全部選べます。それから貼ります。</p>
-<div class="cmd"><pre><code id="t16">冬の夜の町と星空</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t16"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
+<div class="cmd"><pre><code id="t17">冬の夜の町と星空</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t17"><span class="lb">コピー</span><span class="vh"> (描いてもらう絵の文)</span></button><span class="vh" role="status"></span></span></div>
 <p>描き終わったら、command (⌘) のキーを押したまま、Q のキーを押して、ComfyUI を閉じます。それから、Hermes の「ローカルモデル」の画面で、「オンにする」を押します。</p></section>
 <footer><p><strong>確かめた日: 2026 年 12 月 30 日</strong> (Hermes Agent v1.1.2・ComfyUI 1.4.0・macOS 27.0.1)。新しいバージョンでは、画面の字や、押す順番が変わる事があります。</p>
 <p>ChatGPT と OpenAI とは関係ありません。Apple とも関係ありません。</p><p>このページは、外に何も送りません。</p><p>さつきのOSS研究室</p></footer>

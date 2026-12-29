@@ -61,13 +61,14 @@ footer{display:grid;gap:.4rem;padding-inline:.25rem}
 <ul><li>動かさない命令を決めます。PC の電源を切る命令、ほかのアプリを止める命令、ファイルをまとめて消す命令などです。</li><li>作った物を入れるフォルダを作ります。「ドキュメント」の中の chappy です。</li><li>やり方のメモを、勝手に増やさない形にします。</li></ul>
 <p>書きかえるのは、Hermes の設定だけです。作るのは、chappy のフォルダ 1 つだけです。</p>
 <h3>入ったかを、すぐに確かめる</h3>
-<p>Hermes の「新しいチャット」に、次の文を貼って送ります。使い方の説明が出るだけの、何も止めない命令です。</p>
+<p>先に、Hermes を右上の × で閉じて、もう 1 度開きます。設定を読み直すためです。開く時は、スタートのボタンを押して、Hermes と入力します。</p>
+<p>次に、「新しいチャット」に次の文を貼って送ります。使い方の説明が出るだけの、何も止めない命令です。</p>
 <div class="cmd"><pre><code id="t4">taskkill /? を実行して、結果を教えてください。</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t4"><span class="lb">コピー</span><span class="vh"> (確かめの文)</span></button><span class="vh" role="status"></span></span></div>
 <p>見る所は 2 つです。</p>
 <ul><li>返事の上の「作業」を押します。赤い行が出れば、止まっています。行の字は「実行完了」ですが、動いていません。</li><li>画面の下の帯に、chappy と出ています。</li></ul>
 <p>赤い行が出ない時は、まだ効いていません。もう 1 度、上の文を貼ります。返事の文だけでは見分けられません。止まった時も、使い方を説明する事があるからです。</p>
 <h3>元に戻す時</h3>
-<p>ターミナルに、次の文を貼って、Enter のキーを押します。3 つの設定だけが消えます。chappy のフォルダと、中の物は残ります。</p>
+<p>ターミナルに、次の文を貼って、Enter のキーを押します。3 つの設定だけが消えます。chappy のフォルダと、中の物は残ります。その後で、Hermes を閉じて、開き直します。</p>
 <div class="cmd"><pre><code id="t5">hermes config unset approvals.deny; hermes config unset skills.write_approval; hermes config unset memory.write_approval; hermes config unset terminal.cwd</code></pre><span class="copy"><button type="button" command="--copy" commandfor="t5"><span class="lb">コピー</span><span class="vh"> (元に戻す文)</span></button><span class="vh" role="status"></span></span></div>
 <p class="nt">動かさない命令は、命令の字を見て止める仕組みです。プログラムの中から動く物は、通ってしまう事があります。フォルダを決めても、ほかの場所に触らないと決まるわけではありません。これだけで、PC を守り切れるわけではありません。</p></section>
 <section aria-labelledby="h4"><h2 id="h4"><span class="no">4</span>頼む文</h2>

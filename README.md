@@ -12,6 +12,7 @@ YouTube チャンネル「さつきのOSS研究室」で測った結果を、ペ
 | [AI だけの人狼・15 人の全部の発言](https://satsuki-c6s.github.io/home-ai-guide/jinro-15/) | 15 の AI だけで遊んだ人狼 2 試合の、全部の発言・投票・夜の相談を読めます。役は始めは隠してあり、スイッチで出ます (結果が書いてあります) | 2026-12-26〜27 | https://youtu.be/WUzdTyK7Xg4 |
 | [鼻歌なおし](https://satsuki-c6s.github.io/home-ai-guide/hum-score/) | 鼻歌から作った MIDI ファイルの、読みまちがえた音を直して、曲を作る AI に渡せる楽譜の字 (ABC) にします | 2026-12-26 | https://youtu.be/C-Si__RDZcM |
 | [自宅のPCで無料でチャッピーを作ろう・コピーする文](https://satsuki-c6s.github.io/home-ai-guide/chappy/) | 動画の中でアプリに貼る文と命令を、ボタンでコピーできます。Windows の PC 用です | 2026-12-29〜30 | https://youtu.be/AAeDJXd7SMY |
+| [自宅のMacで無料でチャッピーを作ろう・コピーする文](https://satsuki-c6s.github.io/home-ai-guide/chappy-mac/) | 動画の中でアプリに貼る文と命令を、ボタンでコピーできます。Mac 用です | 2026-12-29〜30 | https://youtu.be/5-b71VgdpvA |
 
 - 数は、私の家の PC で測った物です。同じ種類の PC でも、設定や、開いているほかのアプリで変わります。
 - ページは、外のサイトに何も送りません。
